@@ -1,0 +1,74 @@
+package com.mobileshop.entity;
+
+import com.mobileshop.entity.*;
+import com.mobileshop.repository.*;
+import com.mobileshop.service.*;
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.math.*;
+import java.time.*;
+import java.util.*;
+import lombok.*;
+import org.springframework.data.jpa.repository.*;
+import org.springframework.http.*;
+import org.springframework.stereotype.*;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
+
+@Entity @Data
+public class Category {
+
+ @Id
+ @GeneratedValue(strategy=GenerationType.IDENTITY)
+ private Long id;
+
+ @NotBlank
+ @Column(unique=true)
+ private String name;
+
+ private boolean active=true;
+
+
+ public Category(Long id, String name, boolean active) {
+  this.id = id;
+  this.name = name;
+  this.active = active;
+ }
+
+ public Category(){}
+
+ public Long getId() {
+  return id;
+ }
+
+ public void setId(Long id) {
+  this.id = id;
+ }
+
+ public @NotBlank String getName() {
+  return name;
+ }
+
+ public void setName(@NotBlank String name) {
+  this.name = name;
+
+ }
+
+ public boolean isActive() {
+  return active;
+ }
+
+ public void setActive(boolean active) {
+  this.active = active;
+ }
+
+ @Override
+ public String toString() {
+  return "Category{" +
+          "id=" + id +
+          ", name='" + name + '\'' +
+          ", active=" + active +
+          '}';
+ }
+}
